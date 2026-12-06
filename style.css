@@ -47,7 +47,7 @@ main{max-width:none;margin:0;padding:0 4vw}
   text-shadow:0 0 30px #ff3b3044,0 0 80px #ff3b301f;
 }
 .hero-grid{display:grid;grid-template-columns:1.15fr .95fr 1fr;gap:34px;margin-top:-58px;align-items:start;position:relative}
-.hello{font-family:"Caveat",cursive;font-size:44px;line-height:1;transform:rotate(-4deg);display:inline-block;margin-left:4px}
+.hello{font-family:"Caveat",cursive;font-size:44px;line-height:1;transform:rotate(-4deg);display:block;width:max-content;margin-left:4px}
 .name-block{
   display:inline-block;background:var(--red);color:#fff;font:800 clamp(38px,4.6vw,60px)/1.1 var(--sans);
   padding:4px 16px 6px;margin:10px 0 22px;letter-spacing:-1px;box-shadow:0 0 40px #ff3b3033;
