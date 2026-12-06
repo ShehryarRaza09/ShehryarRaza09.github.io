@@ -91,7 +91,7 @@
     l._kind = l.classList.contains('photo') ? 'img' : l.querySelector('.L') ? 'box' : 'text';
   });
 
-  let state = 'intro', speed = 3, touring = true, built = 0, skipped = false;
+  let state = 'intro', speed = 2, touring = true, built = 0, skipped = false;
   let agents = [], jobs = [], last = performance.now(), introAt = last, buildAt = 0, doneAt = 0;
 
   const arrowSVG = c => `<svg class="arrow" viewBox="0 0 20 20"><path d="M2 1.5 17 9l-6.8 1.6L7.2 17.5Z" fill="${c}" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
