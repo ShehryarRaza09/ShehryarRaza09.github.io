@@ -38,6 +38,17 @@
     setTimeout(() => (copyBtn.textContent = '⧉ Copy Email Address'), 1800);
   });
 
+  /* phone menu */
+  const menuBtn = $('#menuBtn');
+  const setMenu = open => {
+    document.documentElement.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
+  $$('#mMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!e.target.closest('.nav-wrap')) setMenu(false); });
+
   /* full screen: button in the nav, or press F */
   const fsBtn = $('#fsBtn');
   const root = document.documentElement;
@@ -112,6 +123,9 @@
   function claimable(l) {
     if (l._claimed) return false;
     if (l.offsetParent === null && getComputedStyle(l).position !== 'fixed') { finishLayer(l); return false; }
+    // cards scrolled out sideways in a swipe row: build them instantly, nobody can see them yet
+    const r = l.getBoundingClientRect();
+    if (r.left >= innerWidth - 4 || r.right <= 4) { finishLayer(l); return false; }
     return true;
   }
 
@@ -190,7 +204,7 @@
           l.style.minWidth = r.width + 'px'; l.style.minHeight = r.height + 'px';
           l._nodes = textNodes(l); l._orig = l._nodes.map(n => n.nodeValue);
           l._total = l._orig.reduce((s, v) => s + v.length, 0);
-          l._dur = Math.min(1100, 160 + l._total * 8);
+          l._dur = Math.min(small() ? 750 : 1100, 140 + l._total * (small() ? 6 : 8));
           l._nodes.forEach(n => (n.nodeValue = ''));
           l._typing = true;
           l.classList.add('built');
@@ -240,10 +254,10 @@
       }
     } else if (state === 'build') {
       // reinforcements join as the page grows
-      const want = (small() ? 8 : 18) + Math.floor((small() ? 4 : 10) * built / TOTAL);
+      const want = (small() ? 10 : 18) + Math.floor((small() ? 4 : 10) * built / TOTAL);
       while (agents.length < want) addAgent(Math.random() < .5 ? -20 : innerWidth + 20, Math.random() * innerHeight);
 
-      const maxJobs = small() ? 3 : 6;
+      const maxJobs = small() ? 4 : 6;
       for (const a of agents) {
         if (jobs.length >= maxJobs) break;
         if (a.job) continue;
@@ -303,6 +317,8 @@
     hudFill.style.width = '100%';
     [btnTour, btnSpeed, btnSkip].forEach(b => b.classList.add('hidden'));
     [btnLive, btnReplay].forEach(b => b.classList.remove('hidden'));
+    // on phones the bar would cover content, so tuck it away after a moment
+    if (small()) setTimeout(() => { if (state === 'done' || state === 'gone') hud.classList.add('min'); }, 4500);
   }
 
   function start() {
@@ -315,7 +331,7 @@
     logo.classList.remove('gone');
     agents.forEach(a => a.el.remove()); agents = [];
     $$('.selbox, .spark', stage).forEach(n => n.remove());
-    const n = small() ? 8 : 18;
+    const n = small() ? 10 : 18;
     for (let i = 0; i < n; i++) addAgent(innerWidth / 2 + (Math.random() - .5) * 300, innerHeight / 2 + (Math.random() - .5) * 300);
     introAt = last = performance.now();
     requestAnimationFrame(frame);

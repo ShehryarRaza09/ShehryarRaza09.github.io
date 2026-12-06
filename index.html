@@ -26,7 +26,15 @@
       <svg class="fs-in" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       <svg class="fs-out" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
     </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </nav>
+  <div class="m-menu" id="mMenu">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#flagships"><span>02</span>Flagships</a>
+    <a href="#matrix"><span>03</span>Matrix</a>
+    <a href="#contact"><span>04</span>Contact</a>
+    <a href="#contact" class="m-hire">Hire me →</a>
+  </div>
 </header>
 
 <main>
@@ -122,7 +130,7 @@
     </div>
   </article>
 
-  <div class="trio">
+  <div class="trio swipe">
     <article class="card L">
       <span class="tag L">GENERATIVE AI // RAG</span>
       <h3 class="L">YouTube RAG Chatbot</h3>
@@ -157,6 +165,7 @@
       <div class="foot-chips"><span class="chip L">MediaPipe</span><span class="chip L">OpenCV</span></div>
     </article>
   </div>
+  <p class="swipe-hint">← swipe for more →</p>
 </section>
 
 <!-- ================= MATRIX ================= -->
@@ -170,7 +179,7 @@
     <button class="filter L" data-f="ai">Generative AI</button>
     <button class="filter L" data-f="auto">Speech &amp; Automation</button>
   </div>
-  <div class="mx-grid">
+  <div class="mx-grid swipe">
     <article class="card mx L" data-cat="cv">
       <div class="mx-top"><span class="tag L">Computer Vision</span><span class="sid L">#SYS-01</span></div>
       <h3 class="L">Real-Time Face Recognition</h3>
@@ -208,6 +217,7 @@
       <div class="foot-chips"><span class="chip L">Google Sheets API</span><span class="chip L">Python</span></div>
     </article>
   </div>
+  <p class="swipe-hint">← swipe for more →</p>
 </section>
 
 <!-- ================= CONTACT ================= -->
