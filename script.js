@@ -91,7 +91,7 @@
     l._kind = l.classList.contains('photo') ? 'img' : l.querySelector('.L') ? 'box' : 'text';
   });
 
-  let state = 'intro', speed = 2, touring = true, built = 0, skipped = false;
+  let state = 'intro', speed = 1.5, touring = true, built = 0, skipped = false;
   let agents = [], jobs = [], last = performance.now(), introAt = last, buildAt = 0, doneAt = 0;
 
   const arrowSVG = c => `<svg class="arrow" viewBox="0 0 20 20"><path d="M2 1.5 17 9l-6.8 1.6L7.2 17.5Z" fill="${c}" stroke="#0b0c0e" stroke-width="1.3" stroke-linejoin="round"/></svg>
@@ -202,7 +202,7 @@
           l.style.minWidth = r.width + 'px'; l.style.minHeight = r.height + 'px';
           l._nodes = textNodes(l); l._orig = l._nodes.map(n => n.nodeValue);
           l._total = l._orig.reduce((s, v) => s + v.length, 0);
-          l._dur = Math.min(1100, 160 + l._total * 8);
+          l._dur = Math.min(850, 150 + l._total * 6);
           l._nodes.forEach(n => (n.nodeValue = ''));
           l._typing = true; l._shown = 0;
           l.classList.add('built');
@@ -261,7 +261,7 @@
           j.caret = rng.getClientRects()[0] || j.caret;
         }
       });
-      const maxJobs = small() ? 3 : 6;
+      const maxJobs = small() ? 9 : 20;
       const picks = [];
       let free = agents.filter(a => !a.job);
       while (jobs.length + picks.length < maxJobs && picks.length < free.length) {
@@ -285,7 +285,7 @@
 
       if (frontTop !== null) { // tour: glide the page to keep up with the build front
         const target = Math.min(maxScroll, Math.max(sy, frontTop + sy - vh * .62));
-        if (target - sy > .5) window.scrollTo({ top: sy + (target - sy) * Math.min(1, .06 * dt / 16), behavior: 'instant' });
+        if (target - sy > .5) window.scrollTo({ top: sy + (target - sy) * Math.min(1, .1 * dt / 16), behavior: 'instant' });
       }
       hudBuilding();
       if (built >= TOTAL && !jobs.length) finish(now);
