@@ -16,9 +16,10 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{
   background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden;
-  background-image:radial-gradient(ellipse 60% 50% at 50% 55%,#3a0d0a55,transparent 70%);
-  background-attachment:fixed;
 }
+/* red glow as its own fixed GPU layer (background-attachment:fixed stutters on phones) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 55%,#3a0d0a55,transparent 70%);transform:translateZ(0)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 b{font-weight:700;color:#fff}
@@ -167,17 +168,19 @@ footer{margin-top:60px;font-size:12px;color:var(--dim)}
 .L.reveal{animation:revealIn .35s ease both}
 @keyframes revealIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 
-#agents{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+#agents{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden;contain:strict}
 .agent{position:absolute;left:0;top:0;will-change:transform}
 .agent svg{display:block;width:17px;height:17px;filter:drop-shadow(0 1px 3px #000c)}
 .agent .ibeam{display:none;width:14px;height:20px}
 .agent.typing .arrow{display:none}
 .agent.typing .ibeam{display:block}
 
-.selbox{position:absolute;border:1.5px solid var(--sel);background:#2f8cff10;pointer-events:none}
+.selbox{position:absolute;left:0;top:0;will-change:transform,width,height;border:1.5px solid var(--sel);background:#2f8cff10;pointer-events:none}
 .selbox .h{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--sel)}
 .selbox .h1{left:-4px;top:-4px}.selbox .h2{right:-4px;top:-4px}.selbox .h3{left:-4px;bottom:-4px}.selbox .h4{right:-4px;bottom:-4px}
 .selbox .dim{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);background:var(--sel);color:#fff;font:600 10px var(--mono);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.selbox{visibility:hidden}
+.selbox.on{visibility:visible}
 .selbox.fade{opacity:0;transition:opacity .35s}
 .spark{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);pointer-events:none;animation:spark 1.2s ease forwards}
 .spark::before,.spark::after{content:"";position:absolute;background:#d9e6ff}
@@ -297,6 +300,14 @@ footer{margin-top:60px;font-size:12px;color:var(--dim)}
   .copy{width:100%;padding:14px;font-size:14px}
   .social{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
   .social a{border:1px solid #232327;background:#0d0d0f;border-radius:9px;padding:13px;font-size:12px}
+
+  /* lighter effects on phones */
+  .nav,.m-menu,#hud{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav{background:#080808f2}
+  #hud{background:#111113f7}
+  .h-title{text-shadow:0 0 18px #ff3b3040}
+  .photo{box-shadow:none}
+  .card:hover{transform:none}
 
   /* build HUD */
   #hud{bottom:calc(10px + env(safe-area-inset-bottom));gap:6px;font-size:10.5px;padding:6px;max-width:calc(100vw - 20px)}
