@@ -37,7 +37,7 @@ b{font-weight:700;color:#fff}
 .avail i{position:absolute;left:0;top:4px;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
 .avail a{color:#8fb4ff;text-decoration:underline;font-size:11px}
 
-main{max-width:1240px;margin:0 auto;padding:0 40px}
+main{max-width:none;margin:0;padding:0 4vw}
 
 /* ---------- hero ---------- */
 .hero{padding-top:70px;min-height:100vh;position:relative}
@@ -54,7 +54,7 @@ main{max-width:1240px;margin:0 auto;padding:0 40px}
 }
 .role{display:flex;align-items:center;gap:10px;font:700 11.5px var(--mono);letter-spacing:1px;padding:7px 12px;border:1px solid #2a2a2e;background:#0d0d0f;width:max-content;max-width:100%}
 .role i{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0}
-.lead{margin-top:26px;color:#c9c9ce;font-size:15px;max-width:440px}
+.lead{margin-top:26px;color:#c9c9ce;font-size:15px;max-width:560px}
 .hero-links{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:26px}
 .link-red{font:700 12px var(--mono);letter-spacing:1.5px;color:#a9c4ff;padding:6px 10px}
 .link-red:hover{color:#fff}
@@ -88,7 +88,7 @@ main{max-width:1240px;margin:0 auto;padding:0 40px}
 .section{padding:90px 0 40px}
 .eyebrow{font:700 10.5px var(--mono);letter-spacing:2px;color:var(--red)}
 .sec-title{font-size:clamp(32px,3.6vw,44px);font-weight:800;letter-spacing:-1.2px;line-height:1.15;margin-top:8px}
-.sec-sub{color:#c9c9ce;max-width:560px;margin-top:10px;font-size:15px}
+.sec-sub{color:#c9c9ce;max-width:760px;margin-top:10px;font-size:15px}
 
 .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;margin-top:40px}
 .about p{color:#d4d4d8;font-size:15px;margin-bottom:18px}
@@ -108,7 +108,7 @@ main{max-width:1240px;margin:0 auto;padding:0 40px}
 .pill-red i{width:5px;height:5px;border-radius:50%;background:var(--red)}
 .flag-meta{font:500 10.5px var(--mono);color:var(--dim)}
 .flag-title{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.6px;margin-top:16px}
-.flag-desc{color:#c9c9ce;font-size:14px;max-width:720px;margin-top:8px}
+.flag-desc{color:#c9c9ce;font-size:14px;max-width:1000px;margin-top:8px}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
 .metric{background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
 .metric b{display:block;font:700 22px var(--mono);color:var(--red)}
@@ -229,4 +229,25 @@ footer{margin-top:60px;font-size:12px;color:var(--dim)}
   .flag-card{padding:20px}
   #hud{gap:7px;font-size:10.5px;padding:6px}
   .hud-dots,.hud-bar{display:none}
+}
+
+/* ---------- large screens: scale type with the wider layout ---------- */
+@media(min-width:1500px){
+  .hero-grid{grid-template-columns:1.2fr .85fr 1fr}
+  .photo{max-height:72vh}
+  .lead,.about p,.sec-sub,.contact-sub{font-size:17.5px;max-width:none}
+  .role{font-size:13px}
+  .hello{font-size:52px}
+  .feat h4,.principle h4{font-size:18px}
+  .feat p,.principle p{font-size:14.5px}
+  .chips,.stat span{font-size:12px}
+  .stat b{font-size:28px}
+  .sec-title{font-size:56px}
+  .flag-title{font-size:36px}
+  .flag-desc{font-size:16px}
+  .card h3{font-size:21px}
+  .card p,.card li,.lp-d{font-size:15px}
+  .metric b{font-size:28px}
+  .quote{font-size:20px}
+  .contact-title{font-size:66px}
 }
