@@ -83,9 +83,9 @@
   const hud = $('#hud'), hudText = $('#hud-text'), hudFill = $('#hud-fill');
   const btnTour = $('#btn-tour'), btnSkip = $('#btn-skip');
   const btnLive = $('#btn-live'), btnReplay = $('#btn-replay');
-  const COLORS = ['#f9a8d4', '#c4b5fd', '#7dd3fc', '#fde047', '#86efac', '#fda4af', '#a5b4fc', '#5eead4', '#fdba74', '#f0abfc'];
+  const COLORS = ['#eceae5', '#c9a46c', '#9db5cc', '#a7b39a', '#b9a8c4', '#d6a99b', '#8fb3ad', '#c7cbd1', '#e0c48f', '#a9b8c9'];
 
-  if (reduced) { layers.forEach(l => l.classList.add('built')); hud.remove(); stage.remove(); return; }
+  if (reduced || /[?&]nobuild/.test(location.search)) { layers.forEach(l => l.classList.add('built')); hud.remove(); stage.remove(); return; }
 
   layers.forEach(l => {
     l._kind = l.classList.contains('photo') ? 'img' : l.querySelector('.L') ? 'box' : 'text';
@@ -94,7 +94,7 @@
   let state = 'intro', speed = 2, touring = true, built = 0, skipped = false;
   let agents = [], jobs = [], last = performance.now(), introAt = last, buildAt = 0, doneAt = 0;
 
-  const arrowSVG = c => `<svg class="arrow" viewBox="0 0 20 20"><path d="M2 1.5 17 9l-6.8 1.6L7.2 17.5Z" fill="${c}" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  const arrowSVG = c => `<svg class="arrow" viewBox="0 0 20 20"><path d="M2 1.5 17 9l-6.8 1.6L7.2 17.5Z" fill="${c}" stroke="#0b0c0e" stroke-width="1.3" stroke-linejoin="round"/></svg>
     <svg class="ibeam" viewBox="0 0 14 20"><path d="M4 2h6M7 2v16M4 18h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 2h6M7 2v16M4 18h6" stroke="#000" stroke-width=".6" fill="none" opacity=".5"/></svg>`;
 
   function addAgent(x, y) {
