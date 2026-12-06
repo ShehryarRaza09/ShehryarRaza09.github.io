@@ -38,6 +38,32 @@
     setTimeout(() => (copyBtn.textContent = '⧉ Copy Email Address'), 1800);
   });
 
+  /* full screen: button in the nav, or press F */
+  const fsBtn = $('#fsBtn');
+  const root = document.documentElement;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const canFS = root.requestFullscreen || root.webkitRequestFullscreen;
+  function toggleFS() {
+    const p = fsEl() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+                     : (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    if (p && p.catch) p.catch(() => {}); // blocked by the browser: ignore quietly
+  }
+  if (!canFS) fsBtn.remove(); // e.g. iPhone Safari has no page full screen
+  else {
+    fsBtn.addEventListener('click', toggleFS);
+    const sync = () => {
+      const on = !!fsEl();
+      root.classList.toggle('is-fs', on);
+      fsBtn.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
+      fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
+    };
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    addEventListener('keydown', e => {
+      if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) toggleFS();
+    });
+  }
+
   /* ---------------- 2) agent build ---------------- */
   const layers = $$('.L');
   const TOTAL = layers.length;

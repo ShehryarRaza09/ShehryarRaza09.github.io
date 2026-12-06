@@ -251,3 +251,11 @@ footer{margin-top:60px;font-size:12px;color:var(--dim)}
   .quote{font-size:20px}
   .contact-title{font-size:66px}
 }
+
+/* ---------- full screen button ---------- */
+.fs-btn{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;background:#141416;border:1px solid #2a2a2e;color:#e4e4e7;transition:.2s}
+.fs-btn:hover{border-color:var(--red);color:#fff;background:#1d0b0a}
+.fs-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fs-btn .fs-out{display:none}
+.is-fs .fs-btn .fs-in{display:none}
+.is-fs .fs-btn .fs-out{display:block}
