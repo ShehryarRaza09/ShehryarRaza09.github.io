@@ -108,7 +108,11 @@
     return a;
   }
 
+  let hudKey = '';
   function hudBuilding() {
+    const key = agents.length + '/' + built;
+    if (key === hudKey) return; // only touch the DOM when the numbers change
+    hudKey = key;
     hudText.innerHTML = `<b>${agents.length}</b> agents &nbsp;<b>${built}</b> / ${TOTAL} layers`;
     hudFill.style.width = (built / TOTAL * 100) + '%';
   }
@@ -305,7 +309,7 @@
         a.wanderAt = now + 900 + Math.random() * 1800;
       }
       const k = a.job ? (a.job.phase === 'fly' ? .16 : .45) : (state === 'intro' ? .12 : state === 'done' ? .05 : .035);
-      const f = Math.min(1, k * dt / 16);
+      const f = 1 - Math.pow(1 - k, dt / 16.667); // same motion at 60, 90 or 120 Hz
       a.x += (a.tx - a.x) * f; a.y += (a.ty - a.y) * f;
       a.el.style.transform = `translate3d(${a.x}px,${a.y}px,0)`;
     });
