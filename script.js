@@ -7,7 +7,6 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = () => innerWidth < 700;
 
   /* ---------------- 1) interactions ---------------- */
@@ -85,7 +84,8 @@
   const btnLive = $('#btn-live'), btnReplay = $('#btn-replay');
   const COLORS = ['#5cf2d4', '#9d8cff', '#eef1f8', '#7de0ff', '#b3f7ea', '#cfd5e3', '#3fe0c0', '#d6ccff', '#b9c3e6', '#b58cff'];
 
-  if (reduced || /[?&]nobuild/.test(location.search)) { layers.forEach(l => l.classList.add('built')); hud.remove(); stage.remove(); return; }
+  // the live build always plays (it is the point of the site); ?nobuild skips it
+  if (/[?&]nobuild/.test(location.search)) { layers.forEach(l => l.classList.add('built')); hud.remove(); stage.remove(); return; }
 
   layers.forEach(l => {
     l._kind = l.classList.contains('photo') ? 'img' : l.querySelector('.L') ? 'box' : 'text';
