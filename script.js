@@ -83,7 +83,7 @@
   const hud = $('#hud'), hudText = $('#hud-text'), hudFill = $('#hud-fill');
   const btnTour = $('#btn-tour'), btnSkip = $('#btn-skip');
   const btnLive = $('#btn-live'), btnReplay = $('#btn-replay');
-  const COLORS = ['#ff8e7e', '#ffb886', '#f6f0ec', '#ffa38f', '#ffc9a3', '#d9d3cf', '#ff7f6e', '#ffd2b8', '#e9b8ad', '#ffac7a'];
+  const COLORS = ['#5cf2d4', '#9d8cff', '#eef1f8', '#7de0ff', '#b3f7ea', '#cfd5e3', '#3fe0c0', '#d6ccff', '#b9c3e6', '#b58cff'];
 
   if (reduced || /[?&]nobuild/.test(location.search)) { layers.forEach(l => l.classList.add('built')); hud.remove(); stage.remove(); return; }
 
